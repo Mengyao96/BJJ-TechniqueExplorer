@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        --background: 0.98 0.005 240;
+        --foreground: 0.2 0.02 240;
+        --card: 1 0 0;
+        --card-foreground: 0.2 0.02 240;
+        --popover: 1 0 0;
+        --popover-foreground: 0.2 0.02 240;
+        --primary: 0.45 0.15 240;
+        --primary-foreground: 0.98 0.005 240;
+        --secondary: 0.92 0.01 240;
+        --secondary-foreground: 0.25 0.02 240;
+        --muted: 0.94 0.008 240;
+        --muted-foreground: 0.5 0.015 240;
+        --accent: 0.65 0.18 30;
+        --accent-foreground: 0.98 0.005 240;
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0.005 240;
+        --border: 0.88 0.01 240;
+        --input: 0.88 0.01 240;
+        --ring: 0.45 0.15 240;
+        --chart-1: 0.55 0.18 240;
+        --chart-2: 0.65 0.18 30;
+        --chart-3: 0.6 0.15 180;
+        --chart-4: 0.7 0.2 280;
+        --chart-5: 0.5 0.16 320;
+        --sidebar: 0.98 0.005 240;
+        --sidebar-foreground: 0.2 0.02 240;
+        --sidebar-primary: 0.45 0.15 240;
+        --sidebar-primary-foreground: 0.98 0.005 240;
+        --sidebar-accent: 0.92 0.01 240;
+        --sidebar-accent-foreground: 0.25 0.02 240;
+        --sidebar-border: 0.88 0.01 240;
+        --sidebar-ring: 0.45 0.15 240;
+    }
+
+    .dark {
+        --background: 0.15 0.02 240;
+        --foreground: 0.95 0.008 240;
+        --card: 0.2 0.025 240;
+        --card-foreground: 0.95 0.008 240;
+        --popover: 0.18 0.022 240;
+        --popover-foreground: 0.95 0.008 240;
+        --primary: 0.6 0.18 240;
+        --primary-foreground: 0.15 0.02 240;
+        --secondary: 0.25 0.03 240;
+        --secondary-foreground: 0.95 0.008 240;
+        --muted: 0.22 0.025 240;
+        --muted-foreground: 0.65 0.015 240;
+        --accent: 0.7 0.2 30;
+        --accent-foreground: 0.15 0.02 240;
+        --destructive: 0.6 0.24 25;
+        --destructive-foreground: 0.95 0.008 240;
+        --border: 0.3 0.03 240;
+        --input: 0.3 0.03 240;
+        --ring: 0.6 0.18 240;
+        --chart-1: 0.6 0.18 240;
+        --chart-2: 0.7 0.2 30;
+        --chart-3: 0.65 0.16 180;
+        --chart-4: 0.75 0.22 280;
+        --chart-5: 0.55 0.18 320;
+        --sidebar: 0.18 0.022 240;
+        --sidebar-foreground: 0.95 0.008 240;
+        --sidebar-primary: 0.6 0.18 240;
+        --sidebar-primary-foreground: 0.15 0.02 240;
+        --sidebar-accent: 0.25 0.03 240;
+        --sidebar-accent-foreground: 0.95 0.008 240;
+        --sidebar-border: 0.3 0.03 240;
+        --sidebar-ring: 0.6 0.18 240;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer utilities {
+    .drag-handle {
+        cursor: grab;
+        touch-action: none;
+    }
+    
+    .drag-handle:active {
+        cursor: grabbing;
+    }
+
+    /* Enhanced animation utilities */
+    @keyframes slide-in-from-top-4 {
+        from {
+            transform: translateY(-1rem);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slide-in-from-bottom-4 {
+        from {
+            transform: translateY(1rem);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slide-in-from-bottom-2 {
+        from {
+            transform: translateY(0.5rem);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slide-in-from-top-2 {
+        from {
+            transform: translateY(-0.5rem);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slide-in-from-left-2 {
+        from {
+            transform: translateX(-0.5rem);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    .animate-in {
+        animation-fill-mode: both;
+    }
+
+    .fade-in {
+        animation-name: fadeIn;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .slide-in-from-top-4 {
+        animation-name: slide-in-from-top-4;
+    }
+
+    .slide-in-from-bottom-4 {
+        animation-name: slide-in-from-bottom-4;
+    }
+
+    .slide-in-from-bottom-2 {
+        animation-name: slide-in-from-bottom-2;
+    }
+
+    .slide-in-from-top-2 {
+        animation-name: slide-in-from-top-2;
+    }
+
+    .slide-in-from-left-2 {
+        animation-name: slide-in-from-left-2;
+    }
+
+    .duration-300 {
+        animation-duration: 300ms;
+    }
+
+    .duration-500 {
+        animation-duration: 500ms;
+    }
+}
